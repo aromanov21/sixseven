@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>SIX SEVEN — шизо-мерч 67 | Gazan MP3 | корзина + профиль + детали товара</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ===== ВСЕ ВАШИ СТИЛИ (ПОЛНОСТЬЮ СОХРАНЕНЫ, НИЧЕГО НЕ УДАЛЕНО) ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            background-color: transparent;
+            font-family: 'Courier New', 'VT323', monospace;
+            overflow-x: hidden;
+            cursor: crosshair;
+        }
+
+        #bgVideo {
+            position: fixed;
+            top: 0;
+            left: 0;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: cover;
+            z-index: -2;
+        }
+
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: -1;
+        }
+
+        .site-title-corner {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: black;
+            padding: 10px 20px;
+            border: 2px solid #DFFF00;
+            box-shadow: 4px 4px 0 #ff00c1;
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #DFFF00;
+            font-family: monospace;
+            letter-spacing: 2px;
+        }
+        .site-title-corner span { color: #ff00c1; }
+
+        .right-ad {
+            position: fixed;
+            right: 0;
+            top: 0;
+            width: 300px;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.9);
+            border-left: 3px solid #DFFF00;
+            padding: 25px 20px;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+            overflow-y: auto;
+            font-family: monospace;
+            box-shadow: -6px 0 0 #ff00c1;
+            scrollbar-width: thin;
+        }
+        .right-ad::-webkit-scrollbar { width: 6px; background: #222; }
+        .right-ad::-webkit-scrollbar-thumb { background: #DFFF00; }
+        .right-ad h3 { color: #DFFF00; font-size: 1.8rem; margin-bottom: 20px; text-align: center; letter-spacing: -1px; border-bottom: 2px dashed #ff00c1; display: inline-block; width: 100%; }
+        .ad-section { margin-bottom: 25px; border-bottom: 1px solid #333; padding-bottom: 15px; }
+        .ad-section h4 { color: #ff00c1; font-size: 1.3rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+        .ad-item { background: #111; border-left: 4px solid #DFFF00; padding: 10px; margin-bottom: 10px; transition: 0.1s; }
+        .ad-item:hover { transform: translateX(-3px); background: #1a1a1a; }
+        .ad-item .title { color: #DFFF00; font-weight: bold; font-size: 1rem; }
+        .ad-item .price { font-size: 1.2rem; color: white; margin-top: 4px; }
+        .ad-item .old-price { text-decoration: line-through; color: #888; font-size: 0.8rem; margin-left: 8px; }
+        .ad-badge { background: #ff00c1; color: black; display: inline-block; padding: 2px 8px; font-size: 0.7rem; font-weight: bold; margin-bottom: 6px; }
+        .ad-btn { display: block; background: #DFFF00; color: black; text-align: center; padding: 10px; font-weight: bold; text-decoration: none; margin-top: 10px; border: none; cursor: pointer; font-family: monospace; transition: 0.1s; font-size: 1rem; }
+        .ad-btn:active { transform: scale(0.96); }
+        .ad-btn-small { background: #ff00c1; color: white; padding: 6px; font-size: 0.8rem; margin-top: 8px; }
+        .glow-text { color: #DFFF00; text-shadow: 0 0 3px #ff00c1; }
+        @media (max-width: 1100px) { .right-ad { width: 260px; } }
+        @media (max-width: 900px) { .right-ad { display: none; } }
+
+        .crt::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(0deg, rgba(0, 255, 0, 0.03) 0px, rgba(0, 255, 0, 0.03) 2px, transparent 2px, transparent 6px);
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 16px 20px 16px;
+            position: relative;
+            z-index: 2;
+            margin-right: 320px;
+        }
+
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            20% { transform: translate(-1px, -2px) rotate(-1deg); }
+            40% { transform: translate(-2px, 0px) rotate(1deg); }
+            60% { transform: translate(1px, 1px) rotate(0deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            100% { transform: translate(0, 0) rotate(0); }
+        }
+
+        .shake-on-hover:hover { animation: shake 0.2s infinite; }
+
+        .glitch-text {
+            font-size: clamp(2.5rem, 10vw, 5rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            color: #DFFF00;
+            text-shadow: 4px 4px 0 #ff00c1, -2px -2px 0 #00ffff;
+            letter-spacing: -2px;
+        }
+
+        .merch-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+            margin: 40px 0;
+        }
+
+        .card {
+            background: #0f0f0f;
+            border: 3px solid #DFFF00;
+            padding: 20px 16px 24px;
+            transition: 0.2s;
+            box-shadow: 8px 8px 0 #ff00c1;
+            transform: rotate(0deg);
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 12px 12px 0 #00ffff;
+            border-color: #ff004c;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border: 2px solid #DFFF00;
+            margin-bottom: 12px;
+            background: #1a1a1a;
+            transition: all 0.2s;
+            pointer-events: none;
+        }
+
+        .product-img:hover {
+            transform: scale(0.98);
+            filter: hue-rotate(15deg);
+        }
+
+        .product-title {
+            font-size: 1.9rem;
+            font-weight: bold;
+            color: #DFFF00;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            letter-spacing: -1px;
+            pointer-events: none;
+        }
+
+        .price {
+            font-size: 2rem;
+            color: white;
+            background: black;
+            display: inline-block;
+            padding: 4px 12px;
+            border-left: 6px solid #DFFF00;
+            margin: 12px 0;
+            font-weight: bold;
+            pointer-events: none;
+        }
+
+        .btn-67 {
+            background: #DFFF00;
+            border: none;
+            color: black;
+            font-weight: bold;
+            font-size: 1.2rem;
+            padding: 12px 24px;
+            text-transform: uppercase;
+            font-family: monospace;
+            cursor: pointer;
+            transition: 0.1s linear;
+            width: 100%;
+            text-align: center;
+            margin-top: 16px;
+            box-shadow: 3px 3px 0 #ff00c1;
+        }
+
+        .btn-67:active {
+            transform: translate(3px, 3px);
+            box-shadow: none;
+        }
+
+        .weigh-block {
+            background: #111;
+            border: 3px dashed #DFFF00;
+            padding: 30px 20px;
+            text-align: center;
+            margin: 50px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hand-icon {
+            font-size: 4rem;
+            cursor: pointer;
+            display: inline-block;
+            animation: shake 0.5s infinite;
+            transition: 0.1s;
+        }
+
+        .result-area {
+            font-size: 2rem;
+            background: black;
+            color: #ff00c1;
+            padding: 16px;
+            margin-top: 20px;
+            border-left: 8px solid #DFFF00;
+            font-weight: bold;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 70px;
+            padding: 20px;
+            border-top: 2px solid #DFFF00;
+            color: #aaa;
+            font-size: 0.8rem;
+        }
+
+        .featured-vids {
+            display: flex;
+            overflow-x: auto;
+            gap: 20px;
+            padding: 20px 0;
+            scroll-snap-type: x mandatory;
+        }
+
+        .vid-card {
+            min-width: 260px;
+            background: #1f1f1f;
+            padding: 16px;
+            border-left: 6px solid #DFFF00;
+            scroll-snap-align: start;
+        }
+
+        .hero { text-align: center; margin-bottom: 40px; }
+        
+        .neon-mega-menu {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.8rem;
+            list-style: none;
+            padding: 1.2rem 2.5rem;
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(16px);
+            border-radius: 100px;
+            box-shadow: 0 0 0 2px rgba(0, 255, 255, 0.3), 0 20px 40px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+            border: 1px solid rgba(0, 255, 255, 0.4);
+            margin: 20px 0 30px;
+        }
+
+        .neon-mega-menu li { position: relative; transition: all 0.2s ease; }
+        .neon-mega-menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 28px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: #fff;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #1a2a3a, #0f1922);
+            border-radius: 60px;
+            box-shadow: 0 6px 0 #00e0ff40;
+            transition: all 0.25s cubic-bezier(0.2, 1.2, 0.4, 1);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            backdrop-filter: blur(2px);
+        }
+        .neon-mega-menu a i { font-size: 1.4rem; color: #0ff; text-shadow: 0 0 4px #0ff, 0 0 8px #0ff; transition: all 0.2s; }
+        .neon-mega-menu a:hover {
+            background: linear-gradient(125deg, #f0f, #ff0, #0ff);
+            background-size: 200% 200%;
+            color: #000;
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 18px 28px -8px rgba(0, 255, 255, 0.6), 0 0 15px #ff00c0;
+            border-color: #ffffff80;
+            animation: gradientShift 0.4s ease forwards;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+        .neon-mega-menu a:hover i {
+            animation: glitchIcon 0.2s infinite alternate;
+            color: #000;
+            text-shadow: 0 0 0 #fff;
+        }
+        @keyframes glitchIcon {
+            0% { transform: skew(0deg) translateX(0); opacity: 1; }
+            25% { transform: skew(2deg) translateX(-2px); opacity: 0.9; }
+            75% { transform: skew(-2deg) translateX(2px); opacity: 0.95; }
+            100% { transform: skew(0deg) translateX(0); opacity: 1; }
+        }
+        .neon-mega-menu li { animation: floatShadow 3s infinite alternate ease-in-out; }
+        @keyframes floatShadow {
+            0% { filter: drop-shadow(0 0 2px cyan); }
+            100% { filter: drop-shadow(0 0 10px magenta); }
+        }
+        .neon-mega-menu a::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #ff00cc, #00ffff, #ffaa00);
+            border-radius: 70px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s;
+            filter: blur(8px);
+        }
+        .neon-mega-menu a:hover::before { opacity: 0.7; }
+        .neon-mega-menu li:nth-child(1) a:hover { background: linear-gradient(145deg, #ff416c, #ff4b2b); color: white; }
+        .neon-mega-menu li:nth-child(2) a:hover { background: linear-gradient(145deg, #00c6ff, #0072ff); color: white; }
+        .neon-mega-menu li:nth-child(3) a:hover { background: linear-gradient(145deg, #f7971e, #ffd200); color: black; }
+        .neon-mega-menu li:nth-child(4) a:hover { background: linear-gradient(145deg, #a8c0ff, #3f2b96); color: white; }
+        .neon-mega-menu li:nth-child(5) a:hover { background: linear-gradient(145deg, #11998e, #38ef7d); color: black; }
+        .neon-mega-menu li:nth-child(6) a:hover { background: linear-gradient(145deg, #ff00c1, #ff66cc); color: black; }
+        .neon-mega-menu a { box-shadow: 0 8px 14px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(0, 255, 255, 0.2), inset 0 1px 0 rgba(255,255,255,0.1); }
+        @media (max-width: 800px) {
+            .neon-mega-menu { flex-direction: column; width: 100%; border-radius: 48px; gap: 1rem; background: rgba(0,0,0,0.8); padding: 1rem; }
+            .neon-mega-menu a { justify-content: center; padding: 12px 20px; font-size: 1rem; }
+        }
+        @keyframes borderPulse {
+            0% { border-color: rgba(0, 255, 255, 0.3); box-shadow: 0 0 0 2px rgba(0, 255, 255, 0.2); }
+            100% { border-color: rgba(255, 0, 255, 0.6); box-shadow: 0 0 0 4px rgba(255, 0, 255, 0.4); }
+        }
+        .neon-mega-menu { animation: borderPulse 3s infinite alternate; }
+
+        .logo { font-size: 3.8rem; font-weight: bold; background: black; display: inline-block; padding: 10px 25px; border: 3px solid #DFFF00; margin-bottom: 10px; letter-spacing: -3px; }
+        .random-fact { font-size: 0.7rem; color: #aaa; margin-top: 12px; font-style: italic; pointer-events: none; }
+
+        .music-player {
+            background: #0f0f0f;
+            border: 3px solid #ff00c1;
+            padding: 20px;
+            margin: 30px 0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+        .track-info { color: #DFFF00; font-size: 1.2rem; }
+        .track-info strong { font-size: 1.6rem; display: block; }
+        .controls { display: flex; gap: 15px; }
+        .controls button { background: black; border: 2px solid #DFFF00; color: #DFFF00; font-size: 1.5rem; padding: 10px 20px; cursor: pointer; font-weight: bold; }
+        .controls button:active { transform: scale(0.95); }
+        @media (max-width: 700px) {
+            .merch-grid { gap: 16px; }
+            .product-title { font-size: 1.5rem; }
+            .product-img { height: 160px; }
+            .music-player { flex-direction: column; text-align: center; }
+            .site-title-corner { font-size: 1rem; padding: 4px 10px; }
+            .wrapper { margin-right: 0; }
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            visibility: hidden;
+            opacity: 0;
+            transition: visibility 0.2s, opacity 0.2s ease;
+        }
+        .modal-overlay.active { visibility: visible; opacity: 1; }
+        .modal-container { max-width: 700px; width: 90%; max-height: 90vh; overflow-y: auto; background: transparent; position: relative; animation: modalFadeIn 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1); }
+        @keyframes modalFadeIn { from { transform: scale(0.95) translateY(10px); opacity: 0; } to { transform: scale(1) translateY(0); opacity: 1; } }
+        .reg-section {
+            background: rgba(0,0,0,0.95);
+            backdrop-filter: blur(12px);
+            border: 3px solid #DFFF00;
+            box-shadow: 0 0 0 4px #ff00c1, 0 20px 35px rgba(0,0,0,0.6);
+            padding: 30px 28px;
+            transition: 0.2s;
+            font-family: 'Courier New', monospace;
+            position: relative;
+        }
+        .close-modal { position: absolute; top: 12px; right: 18px; font-size: 2rem; color: #ff00c1; cursor: pointer; background: none; border: none; font-weight: bold; transition: 0.1s; z-index: 10; line-height: 1; }
+        .close-modal:hover { color: #DFFF00; transform: scale(1.1); }
+        .reg-section h3 { font-size: 2rem; text-align: center; color: #DFFF00; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 8px; display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+        .reg-section h3 span { background: #ff00c1; color: black; font-size: 1.3rem; padding: 0 10px; border-radius: 30px; }
+        .reg-sub { text-align: center; color: #ff95ff; margin-bottom: 28px; font-size: 0.9rem; border-bottom: 1px dashed #DFFF00; display: inline-block; width: 100%; }
+        .reg-form { display: flex; flex-direction: column; gap: 22px; }
+        .input-group { display: flex; flex-direction: column; gap: 6px; }
+        .input-group label { color: #DFFF00; font-weight: bold; letter-spacing: 1px; font-size: 1rem; display: flex; align-items: center; gap: 8px; }
+        .input-group label i { font-style: normal; font-size: 1.2rem; }
+        .input-group input, .input-group textarea { background: #111; border: 2px solid #ff00c1; padding: 14px 16px; font-size: 1.05rem; font-family: monospace; color: #DFFF00; outline: none; transition: 0.15s; font-weight: normal; }
+        .input-group textarea { min-height: 100px; resize: vertical; }
+        .input-group input:focus, .input-group textarea:focus { border-color: #DFFF00; box-shadow: 0 0 0 3px #ff00c155; background: #000; }
+        .input-group input::placeholder, .input-group textarea::placeholder { color: #555; font-size: 0.85rem; }
+        .double-group { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+        .checkbox-group { flex-direction: row; align-items: center; gap: 12px; margin: 8px 0; }
+        .checkbox-group input { width: 22px; height: 22px; accent-color: #DFFF00; transform: scale(1); margin: 0; }
+        .checkbox-group label { font-size: 0.9rem; color: #ddd; }
+        .reg-btn { background: #DFFF00; border: none; padding: 16px; font-size: 1.4rem; font-weight: bold; font-family: monospace; text-transform: uppercase; color: black; cursor: pointer; transition: 0.08s linear; margin-top: 10px; letter-spacing: 2px; box-shadow: 5px 5px 0 #ff00c1; }
+        .reg-btn:active { transform: translate(4px, 4px); box-shadow: 1px 1px 0 #ff00c1; }
+        .reg-footer { text-align: center; margin-top: 20px; font-size: 0.75rem; color: #DFFF00cc; }
+        @media (max-width: 550px) { .double-group { grid-template-columns: 1fr; gap: 16px; } .reg-section { padding: 20px 16px; } }
+
+        .about-block {
+            background: #0a0a0a;
+            border-left: 8px solid #ff00c1;
+            padding: 25px 30px;
+            margin: 50px 0 30px;
+            box-shadow: -4px 4px 0 #DFFF00;
+        }
+        .about-block h2 { color: #DFFF00; font-size: 2.2rem; margin-bottom: 15px; display: inline-block; border-bottom: 3px solid #ff00c1; }
+        .about-block p { color: #ccc; font-size: 1.1rem; line-height: 1.5; margin-top: 15px; }
+        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px; margin: 30px 0 50px; }
+        .review-card { background: #111; border: 2px solid #ff00c1; padding: 20px; transition: 0.1s; }
+        .review-card:hover { transform: translateY(-5px); border-color: #DFFF00; }
+        .review-name { color: #DFFF00; font-size: 1.4rem; font-weight: bold; display: flex; justify-content: space-between; }
+        .review-stars { color: #ffcc00; letter-spacing: 2px; }
+        .review-text { margin: 15px 0; color: #ddd; font-size: 0.95rem; line-height: 1.4; }
+        .review-product { font-size: 0.8rem; color: #ff00c1; border-top: 1px dashed #333; padding-top: 10px; }
+        .coop-block { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; background: #0a0a0a; border: 3px solid #DFFF00; padding: 30px; margin: 40px 0; }
+        .coop-contacts h3, .coop-form h3 { color: #DFFF00; font-size: 1.8rem; margin-bottom: 20px; border-left: 6px solid #ff00c1; padding-left: 15px; }
+        .contact-item { display: flex; align-items: center; gap: 15px; margin: 20px 0; color: #ddd; font-size: 1.1rem; }
+        .contact-item span:first-child { font-size: 1.8rem; }
+        .contact-item a { color: #ff00c1; text-decoration: none; border-bottom: 1px dotted; }
+        .contact-item a:hover { color: #DFFF00; }
+        .coop-form .input-group { margin-bottom: 15px; }
+        @media (max-width: 800px) { .coop-block { grid-template-columns: 1fr; gap: 40px; } }
+
+        /* ----- ДОБАВЛЕННЫЕ СТИЛИ ДЛЯ ПРОФИЛЯ И КОРЗИНЫ (НЕ КОНФЛИКТУЮТ) ----- */
+        .profile-section {
+            background: rgba(0,0,0,0.85);
+            border: 3px solid #DFFF00;
+            padding: 25px 30px;
+            margin: 40px 0;
+            backdrop-filter: blur(8px);
+            display: none;
+            scroll-margin-top: 20px;
+        }
+        .profile-section h2 {
+            color: #ff00c1;
+            font-size: 2rem;
+            border-left: 8px solid #DFFF00;
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px,1fr));
+            gap: 20px;
+        }
+        .profile-card {
+            background: #111;
+            border: 1px solid #DFFF00;
+            padding: 15px;
+        }
+        .profile-card span {
+            color: #DFFF00;
+            font-weight: bold;
+            display: block;
+            font-size: 0.9rem;
+        }
+        .profile-card div {
+            font-size: 1.2rem;
+            margin-top: 5px;
+            word-break: break-word;
+        }
+
+        /* Корзина модалка */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            backdrop-filter: blur(12px);
+            z-index: 20000;
+            align-items: center;
+            justify-content: center;
+        }
+        .cart-modal.active { display: flex; }
+        .cart-container {
+            background: #0a0a0a;
+            border: 4px solid #DFFF00;
+            width: 90%;
+            max-width: 800px;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 20px;
+            position: relative;
+            box-shadow: 12px 12px 0 #ff00c1;
+        }
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #ff00c1;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+        .cart-header h3 { color: #DFFF00; font-size: 2rem; }
+        .close-cart { background: none; border: none; color: #ff00c1; font-size: 2rem; cursor: pointer; }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+            padding: 12px 0;
+            color: white;
+        }
+        .cart-item-title { font-size: 1.2rem; font-weight: bold; color: #DFFF00; }
+        .cart-item-price { font-size: 1.2rem; }
+        .cart-item-remove { background: #ff00c1; border: none; color: black; padding: 4px 12px; cursor: pointer; }
+        .delivery-group, .payment-group { margin: 20px 0; }
+        .delivery-group label, .payment-group label { display: block; margin: 8px 0; color: #DFFF00; cursor: pointer; }
+        .cart-total { font-size: 1.8rem; text-align: right; margin: 20px 0; color: #ff00c1; border-top: 2px dashed #DFFF00; padding-top: 15px; }
+        .order-btn { background: #DFFF00; width: 100%; padding: 15px; font-size: 1.5rem; font-weight: bold; border: none; margin-top: 10px; cursor: pointer; }
+        .cart-badge { background: #ff00c1; color: white; border-radius: 50%; padding: 2px 8px; font-size: 0.8rem; margin-left: 6px; }
+
+        /* Модалка деталей товара */
+        .product-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            backdrop-filter: blur(12px);
+            z-index: 30000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            visibility: hidden;
+            opacity: 0;
+            transition: visibility 0.2s, opacity 0.2s;
+        }
+        .product-modal.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        .product-detail-card {
+            background: #0a0a0a;
+            border: 4px solid #DFFF00;
+            max-width: 800px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 25px;
+            position: relative;
+            box-shadow: 12px 12px 0 #ff00c1;
+        }
+        .product-detail-card h2 {
+            color: #DFFF00;
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+        .product-detail-card img {
+            width: 100%;
+            max-height: 300px;
+            object-fit: contain;
+            border: 2px solid #ff00c1;
+            margin: 15px 0;
+        }
+        .product-desc {
+            color: #ccc;
+            line-height: 1.5;
+            margin: 15px 0;
+        }
+        .product-reviews {
+            margin: 20px 0;
+            border-top: 2px dashed #ff00c1;
+            padding-top: 15px;
+        }
+        .product-reviews h3 {
+            color: #DFFF00;
+            margin-bottom: 10px;
+        }
+        .review-item {
+            background: #111;
+            padding: 10px;
+            margin: 10px 0;
+            border-left: 4px solid #DFFF00;
+            color: #ddd;
+        }
+        .close-product-modal {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 2rem;
+            color: #ff00c1;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+    
+/* ===== НОВАЯ ПРОФИЛЬ МОДАЛКА ===== */
+.profile-modal{
+position:fixed;top:0;left:0;width:100%;height:100%;
+background:rgba(0,0,0,0.85);backdrop-filter:blur(10px);
+display:flex;justify-content:center;align-items:flex-start;
+padding-top:60px;z-index:99999;opacity:0;visibility:hidden;transition:0.25s;
+}
+.profile-modal.active{opacity:1;visibility:visible;}
+.profile-container{
+width:90%;max-width:700px;background:#0a0a0a;
+border:3px solid #DFFF00;box-shadow:0 0 0 4px #ff00c1;
+padding:25px;transform:translateY(-120%);
+transition:0.35s cubic-bezier(.2,1,.2,1);position:relative;
+}
+.profile-modal.active .profile-container{transform:translateY(0);}
+.close-profile{
+position:absolute;right:15px;top:10px;font-size:2rem;
+background:none;border:none;color:#ff00c1;cursor:pointer;
+}
+.profile-container h2{color:#DFFF00;margin-bottom:20px;}
+
+</style>
+</head>
+<body class="crt">
+
+<div id="profileModal" class="profile-modal">
+<div class="profile-container">
+<button class="close-profile" id="closeProfileBtn">✖</button>
+<h2>👤 ПРОФИЛЬ 6/7</h2>
+<div id="profileInfoModal" class="profile-grid"></div>
+</div>
+</div>
+
+    <video autoplay loop muted playsinline id="bgVideo"><source src="fon.mp4" type="video/mp4"></video>
+    <div class="bg-overlay"></div>
+    <div class="site-title-corner">🔥 SIX <span>SEVEN</span> 🔥</div>
+
+    <!-- Рекламный блок (без изменений) -->
+    <div class="right-ad">
+        <h3>⚡ SIX SEVEN MARKET ⚡</h3>
+        <div class="ad-section"><h4>🔥 АКЦИИ 🔥</h4><div class="ad-item"><div class="ad-badge">-30%</div><div class="title">Футболка 6'7" TALL</div><div class="price">4.7 SOL <span class="old-price">6.7 SOL</span></div></div><div class="ad-item"><div class="ad-badge">🔥 ХИТ</div><div class="title">Худи Лапша + брелок жабка</div><div class="price">9.7 ETH <span class="old-price">13.4 ETH</span></div></div></div>
+        <div class="ad-section"><h4>🆕 НОВИНКИ 🆕</h4><div class="ad-item"><div class="title">ЛАМПА НЕОН 67 (лимит)</div><div class="price">5.7 WAVES</div></div><div class="ad-item"><div class="title">Повербанк 6>7? 20000 mAh</div><div class="price">6.7 KZT</div></div><div class="ad-item"><div class="title">Аромадиффузор "Запах 67"</div><div class="price">6.7 SHIB</div></div></div>
+        <div class="ad-section"><h4>⭐ ПОПУЛЯРНОЕ ⭐</h4><div class="ad-item"><div class="title">Футболка 6'7" TALL</div><div class="price">6.7 SOL</div><div style="font-size:0.7rem; color:#ff00c1;">🔥 670 продаж</div></div><div class="ad-item"><div class="title">Брелок ЖАБА 67</div><div class="price">6.7 RUB</div><div style="font-size:0.7rem; color:#ff00c1;">🐸 67K отзывов</div></div><div class="ad-item"><div class="title">Чехол AirPods "Весы"</div><div class="price">6.7 TRX</div></div></div>
+        <div class="ad-section"><h4>🎯 РЕКОМЕНДАЦИИ ДЛЯ ТЕБЯ 🎯</h4><div class="ad-item"><div class="title">Ланч-бокс БАЛАНС (6/7)</div><div class="price">6.7 EUR</div></div><div class="ad-item"><div class="title">Коврик для мыши с вибрацией</div><div class="price">6.7 MATIC</div></div></div>
+        <div class="ad-section"><h4>🛒 ПРЯМЫЕ ПРЕДЛОЖЕНИЯ 🛒</h4><button class="ad-btn ad-shop-btn">КУПИТЬ СЕЙЧАС (МЕРЧ)</button><button class="ad-btn ad-btn-small shuffle-btn">СЛУЧАЙНЫЙ ТОВАР 67</button><button class="ad-btn ad-btn-small" id="adCatalogBtn">ПЕРЕЙТИ В КАТАЛОГ</button></div>
+        <div class="ad-section"><div style="text-align: center; font-size: 0.8rem; color:#aaa; margin-top: 10px;">⚡ only 67 vibes ⚡<br>доставка за 6.7 дней<br>#sixseven #шакалят</div></div>
+    </div>
+
+    <div class="wrapper">
+        <!-- НЕОНОВОЕ МЕНЮ с добавленными пунктами -->
+        <ul class="neon-mega-menu">
+            <li><a href="#"><i class="fas fa-skull"></i> <span>КИБЕР-ШИЗА</span></a></li>
+            <li><a href="#"><i class="fas fa-bolt"></i> <span>67 Гц</span></a></li>
+            <li><a href="#"><i class="fas fa-hand-peace"></i> <span>ЛАПША-МОД</span></a></li>
+            <li><a href="#"><i class="fas fa-crown"></i> <span>ЖАБКОР</span></a></li>
+            <li><a href="#"><i class="fas fa-eye"></i> <span>КРИНЖ-ВИЖН</span></a></li>
+            <li><a href="#" id="cartBtn"><i class="fas fa-shopping-cart"></i> <span>КОРЗИНА</span> <span id="cartCount" class="cart-badge">0</span></a></li>
+            <li><a href="#" id="profileMenuBtn" style="display:none;"><i class="fas fa-user"></i> <span>ПРОФИЛЬ</span></a></li>
+            <li><a href="#" id="openRegBtnNeon"><i class="fas fa-user-plus"></i> <span>РЕГИСТРАЦИЯ</span></a></li>
+        </ul>
+
+        <div class="hero">
+            <div class="logo shake-on-hover">SIX SEVEN</div>
+            <h1 class="glitch-text">ЭТО НЕ ИМЕЕТ СМЫСЛА<br>И ЭТО КАЙФ</h1>
+            <button class="btn-67" style="width: auto; margin-top: 20px;" id="mainCtaBtn">I'M 6'7</button>
+        </div>
+
+        <!-- БЛОК ПРОФИЛЯ АККАУНТА (скрыт, появляется после регистрации и нажатия на пункт меню "ПРОФИЛЬ") -->
+        <div id="profileBlock" class="profile-section">
+            <h2>👤 ПРОФИЛЬ АККАУНТА 6/7</h2>
+            <div id="profileInfo" class="profile-grid"></div>
+        </div>
+
+        <!-- МУЗЫКАЛЬНЫЙ ПЛЕЕР -->
+        <div class="music-player">
+            <div class="track-info">🎵 САУНДТРЕК 67<br><strong>GAZAN — 67 (SIX SEVEN)</strong><span style="font-size:0.9rem;">✧ локальный файл gazan.mp3 ✧</span></div>
+            <div class="controls"><button id="playMp3Btn">▶ ПЛЕЙ</button><button id="pauseMp3Btn">⏸ ПАУЗА</button></div>
+        </div>
+        <audio id="gazanAudio" src="gazan.mp3" preload="auto" loop></audio>
+
+        <!-- ГЕНЕРАТОР ВЕСА -->
+        <div class="weigh-block">
+            <div style="font-size: 2rem; color:#DFFF00;">⚖️ КАЧНИ ВЕС ПО ШКАЛЕ 67 ⚖️</div>
+            <div style="margin: 20px 0; font-size:1.2rem;">НАСТРОЕНИЕ НА УРОКЕ? ЖМИ НА РУКУ + ЗВУК 67</div>
+            <div class="hand-icon" id="weighHand">🫱🫲</div>
+            <div class="result-area" id="weighResult">нажми, узнаешь</div>
+        </div>
+
+        <!-- МЕРЧ С ТЕМАТИЧЕСКИМИ КАРТИНКАМИ (добавлены data-id для корзины и клика по карточке) -->
+        <h2 class="glitch-text" style="font-size: 2.4rem; margin: 40px 0 10px;">⚡️ ШИЗО-МЕРЧ 67 (РЕАЛЬНЫЕ ФОТО) ⚡️</h2>
+        <div class="merch-grid" id="merchGrid"></div>
+
+        <!-- ГАДЖЕТЫ / ТЕХНИКА -->
+        <h2 class="glitch-text" style="font-size: 2rem;">📱 ГАДЖЕТЫ И ТЕХНИКА 6/7 📟</h2>
+        <div class="merch-grid" id="gadgetsGrid"></div>
+
+        <!-- ИЗБРАННОЕ #67CRINGE -->
+        <h2 class="glitch-text" style="margin-top: 50px;">📼 ИЗБРАННОЕ #67CRINGE 📼</h2>
+        <div class="featured-vids">
+            <div class="vid-card"><div style="font-size:3rem;">🎥🤪</div><div>@shizouner: "делаю 67 на уроке"</div><div style="color:#DFFF00;">🔥 67K лайков</div></div>
+            <div class="vid-card"><div style="font-size:3rem;">🫨📱</div><div>@skibidi_sage: "взвесил кринж – 6.7"</div><div style="color:#DFFF00;">📈 67K репостов</div></div>
+            <div class="vid-card"><div style="font-size:3rem;">🐸🔊</div><div>@tremor_67: "ФАХ НИЧТО НЕ БЬЁТ ДЖЕТ2"</div><div style="color:#DFFF00;">💀 670K просмотров</div></div>
+            <div class="vid-card"><div style="font-size:3rem;">🫲🫱💨</div><div>@sixsevenenergy: "качаю вес на остановке"</div><div style="color:#DFFF00;">🤯 67K шакалов</div></div>
+        </div>
+
+        <!-- ЛИМИТКА -->
+        <div class="weigh-block" style="margin: 30px 0;">
+            <div style="font-size: 1.8rem; color:#ff00c1;">🚨 РАСПРОДАЖА ЛИМИТКИ 🚨</div>
+            <div>выпущено всего 67 наборов "СДЕЛАЙ САМ 67"</div>
+            <div class="price" style="background:black;">Осталось: 13 из 67</div>
+            <button class="btn-67" id="panicBtn">СОРВАТЬ ПОСЛЕДНИЙ</button>
+        </div>
+
+        <!-- БЛОКИ О НАС, ОТЗЫВЫ, СОТРУДНИЧЕСТВО (без изменений) -->
+        <div class="about-block"><h2>📢 О НАС / SIX SEVEN CREW</h2><p>Мы — агенство хаотичного добра, базирующееся в параллельной вселенной, где главные числа — 6 и 7. Началось всё с того, что мы просто хотели делать странный мерч, который ломает шаблоны. Теперь у нас целая семья шакалов, фанатов жабки и людей, которые качают вес под GAZAN. <br><br> Мы не просто одежда — мы стиль жизни 6/7: баланс между абсурдом и кайфом. Каждый предмет — это крик души, зашитый в ткань. Наш офис — везде, где есть вайб. Присоединяйся к аномалии.</p></div>
+        <h2 class="glitch-text" style="font-size: 2rem; margin-bottom: 10px;">💬 ОТЗЫВЫ НАШИХ ШАКАЛОВ 💬</h2>
+        <div class="reviews-grid">
+            <div class="review-card"><div class="review-name">ШИЗО_ДИМОН <span class="review-stars">★★★★★</span></div><div class="review-text">«Футболка 6'7" TALL просто порвала мой разум! Качество огонь, рисунок светится в темноте. Получил +100 к харизме. Доставка за 6.7 дня, курьер шакалил вместе со мной. 10/10»</div><div class="review-product">📦 Футболка 6'7 TALL</div></div>
+            <div class="review-card"><div class="review-name">Лапша_67 <span class="review-stars">★★★★★</span></div><div class="review-text">«Худи Лапша — это любовь с первого взгляда. Рукава реально как лапша, все завидуют. К брелоку Жабка привык, теперь она мой талисман. Ребята, вы гении!»</div><div class="review-product">📦 Худи Лапша + брелок</div></div>
+            <div class="review-card"><div class="review-name">@NeonPanker <span class="review-stars">★★★★☆</span></div><div class="review-text">«Лампа неон 67 освещает всю комнату в стиле киберпанк. Очень яркая, жаль только розетка 6.7 вольт, но я адаптировался. Советую всем, кто хочет атмосферу 6/7.»</div><div class="review-product">📦 ЛАМПА НЕОН 67</div></div>
+            <div class="review-card"><div class="review-name">Тремор_сикс <span class="review-stars">★★★★★</span></div><div class="review-text">«Ланч-бокс Баланс — спасение на парах. 6 брокколи и 7 наггетсов идеально влезают. Еда не пахнет пластиком, а дизайн выносит мозг. Всем советую, шакалим здорово!»</div><div class="review-product">📦 ЛАНЧ-БОКС БАЛАНС</div></div>
+        </div>
+        <div class="coop-block">
+            <div class="coop-contacts"><h3>🤝 НАШИ КОНТАКТЫ</h3><div class="contact-item"><span>📧</span> <span>sixseven@blackmarket.67</span></div><div class="contact-item"><span>📱</span> <span>Telegram: <a href="#">@sixseven_support</a></span></div><div class="contact-item"><span>🐦</span> <span>Twitter: <a href="#">@sixseven_crew</a></span></div><div class="contact-item"><span>📞</span> <span>+7 (967) 067-06-70 (только по делу 6/7)</span></div><div class="contact-item"><span>📍</span> <span>Мы в метавселенной, но отгрузка с России, СНГ и мира.</span></div><div style="margin-top: 25px; border-top: 1px solid #333; padding-top: 15px; color: #ff00c1;">⚡ Для оптовых заказов и коллабораций пишите на почту с пометкой COOP</div></div>
+            <div class="coop-form"><h3>📝 ФОРМА СОТРУДНИЧЕСТВА</h3><form id="coopForm"><div class="input-group"><label>👤 Ваше имя / бренд</label><input type="text" placeholder="Например: Шакал Продакшн" id="coopName" required></div><div class="input-group"><label>📧 Email / Telegram</label><input type="text" placeholder="@nickname или почта" id="coopContact" required></div><div class="input-group"><label>💬 Что предлагаете / вопрос</label><textarea placeholder="Хочу стать амбассадором, бай товаров оптом, совместный мерч..." id="coopMessage" required></textarea></div><button type="submit" class="reg-btn" style="margin-top: 5px;">📨 ОТПРАВИТЬ ЗАЯВКУ</button></form><div class="reg-footer" style="margin-top: 12px;">Обычно отвечаем в течение 6.7 часов. Ждём именно тебя!</div></div>
+        </div>
+        <div class="footer"><span>© SIX SEVEN — официальный шизо-мерч | gazan.mp3 встроен | картинки Pexels</span><br><span style="font-size:0.7rem;">Полная тематика: одежда, техника, телефон, ланч-бокс, жабка</span></div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО РЕГИСТРАЦИИ (без изменений + кнопка Google) -->
+    <div id="regModal" class="modal-overlay"><div class="modal-container"><div class="reg-section"><button class="close-modal" id="closeRegModalBtn">✖</button><h3>🔐 SIX SEVEN ACCESS <span>67% OFF</span></h3><div class="reg-sub">⚡ заполни форму — получи доступ к закрытому клубу 6/7 ⚡</div>
+        <form class="reg-form" id="superRegForm"><div class="double-group"><div class="input-group"><label><i>👤</i> Имя / ник</label><input type="text" placeholder="например: SHIZO_67" required id="regName"></div><div class="input-group"><label><i>📧</i> E-mail</label><input type="email" placeholder="sixseven@67.ru" required id="regEmail"></div></div>
+        <div class="double-group"><div class="input-group"><label><i>📱</i> Телефон (Telegram)</label><input type="tel" placeholder="+7 ___ ___ __ __" id="regPhone"></div><div class="input-group"><label><i>🔑</i> Пароль (6-7 символов)</label><input type="password" placeholder="••••••" required id="regPass"></div></div>
+        <div class="input-group"><label><i>🎯</i> Твой любимый мерч 67</label><input type="text" placeholder="Футболка / Худи / Лампочка / Брелок Жабка" id="regMerch"></div>
+        <div class="double-group"><div class="input-group"><label><i>⚖️</i> Как часто качаешь вес?</label><input type="text" placeholder="Каждый день / на уроке / 24/7" id="regWeight"></div><div class="input-group"><label><i>🎧</i> Любимый трек</label><input type="text" placeholder="GAZAN — 67 (SIX SEVEN)" id="regTrack"></div></div>
+        <div class="input-group checkbox-group"><input type="checkbox" id="regAgree"><label>✅ Я согласен с правилами пацанского комьюнити 6/7, буду шакалить и носить мерч.</label></div>
+        <button type="submit" class="reg-btn">🚀 СТАТЬ ЧАСТЬЮ 6/7 🚀</button>
+        <div class="reg-footer">✨ после регистрации получишь скидку 6.7% на первый заказ ✨</div></form>
+        <hr><button id="googleRegBtn" class="reg-btn" style="background:#4285f4; color:white; display:flex; align-items:center; justify-content:center; gap:10px;"><i class="fab fa-google"></i> Зарегистрироваться через Google</button>
+    </div></div></div>
+
+    <!-- МОДАЛЬНОЕ ОКНО КОРЗИНЫ -->
+    <div id="cartModal" class="cart-modal"><div class="cart-container"><div class="cart-header"><h3>🛒 КОРЗИНА 6/7</h3><button class="close-cart" id="closeCartBtn">✖</button></div><div id="cartItemsList"></div><div class="delivery-group"><h4>Доставка:</h4><label><input type="radio" name="delivery" value="Курьером (+300₽)" checked> Курьером (+300₽)</label><label><input type="radio" name="delivery" value="Почта России (+200₽)"> Почта России (+200₽)</label><label><input type="radio" name="delivery" value="Самовывоз (бесплатно)"> Самовывоз (бесплатно)</label></div><div class="payment-group"><h4>Оплата:</h4><label><input type="radio" name="payment" value="Картой онлайн" checked> Картой онлайн</label><label><input type="radio" name="payment" value="Наличными при получении"> Наличными при получении</label><label><input type="radio" name="payment" value="Криптовалюта (USDT, SOL)"> Криптовалюта (USDT, SOL)</label></div><div class="cart-total" id="cartTotal">Итого: 0 ₽</div><button id="checkoutBtn" class="order-btn">ОФОРМИТЬ ЗАКАЗ</button></div></div>
+
+    <!-- МОДАЛЬНОЕ ОКНО ДЕТАЛЕЙ ТОВАРА -->
+    <div id="productModal" class="product-modal">
+        <div class="product-detail-card">
+            <button class="close-product-modal" id="closeProductModal">✖</button>
+            <div id="productDetailContent"></div>
+            <button id="addFromDetailBtn" class="btn-67" style="margin-top:20px;">ДОБАВИТЬ В КОРЗИНУ</button>
+        </div>
+    </div>
+
+    <!-- Звуковой эффект -->
+    <audio id="shakeAudio" preload="auto"><source src="https://cdn.pixabay.com/download/audio/2022/01/18/audio_dd35f3f23c.mp3?filename=cartoon-jump-6464.mp3" type="audio/mpeg"></audio>
+
+    <script>
+        // ---------- ТОВАРЫ (мерч + гаджеты) с подробными данными ----------
+        const products = [
+            { id:1, name:"ФУТБОЛКА 6'7\" TALL", priceRub:6700, img:"https://avatars.mds.yandex.net/i?id=0ffbaff21cde8f99afac28427aea3188_l-6966404-images-thumbs&n=13", fact:"жест 67 на груди", desc:"Футболка из 100% хлопка с принтом '6/7'. Светится в темноте. Размеры S-XXL. Ограниченная серия.", reviews:["Димон: Огонь, качество супер! Принт не стирается.", "Крипер67: Ношу каждый день, все завидуют."] },
+            { id:2, name:"ХУДИ 6.7", priceRub:21000, img:"https://img-edg.joomcdn.net/f04504a58a8a1dcb1b73b701664e4b1cb1bc508c_original.jpeg", fact:"рукава-лапша", desc:"Уютное худи с длинными рукавами-лапша. Капюшон с ушами жабки. Ткань — флис.", reviews:["Лапша_67: Лучшая вещь в гардеробе! Рукава как лапша — прикол.", "Шизо_Кот: Тёплое, шакальское, всем советую."] },
+            { id:3, name:"КЕПКА 6.7", priceRub:4500, img:"https://basket-38.wbbasket.ru/vol8612/part861258/861258337/images/big/1.webp", fact:"бегает число 67", desc:"Кепка с вышивкой 6/7. Регулируемый размер. Ультрафиолетовая защита. Материал — хлопок.", reviews:["Солнце67: Вайбовая, всем советую.", "Гоша: Козырёк как надо, цвет огонь."] },
+            { id:4, name:"НОСКИ 6 | 7", priceRub:550, img:"https://img-edg.joomcdn.net/0051c734371f44e3d02dc4179c6671a9c4677d00_original.jpeg", fact:"левая 6, правая 7", desc:"Пара носков: на левом '6', на правом '7'. Хлопок 80%. Подарок для фанатов.", reviews:["Ногомойка: Прикольно, но левый жмёт.", "Симметрия: Идеально для фанатов 6/7."] },
+            { id:5, name:"БЛОК ПИТАНИЯ 67W", priceRub:3400, img:"https://ir.ozone.ru/s3/multimedia-q/w1200/6807251222.jpg", fact:"заряжает 67%", desc:"Зарядное устройство 67W, GaN, 3 порта. Быстрая зарядка для телефонов и ноутбуков.", reviews:["Технарь67: Заряжает реально быстро, компактный.", "Ноутбук: Доволен, очень мощный."] },
+            { id:6, name:"POWER BANK 6>7?", priceRub:2800, img:"https://object.pscloud.io/cms/cms/Photo/img_0_910_512_3_2.webp", fact:"филосовский вопрос", desc:"Повербанк 20000 mAh с вопросом '6>7?' на корпусе. Два USB выхода.", reviews:["Философ: Вечный вопрос, но заряжает хорошо.", "Дорога: Телефон выжил в походе."] },
+            { id:7, name:"ЛАМПА НЕОН 67", priceRub:5200, img:"https://cdn1.ozone.ru/s3/multimedia-q/6784679294.jpg", fact:"соседи в шоке", desc:"Неоновая лампа в форме числа 67. Работает от USB. Цвета: розовый/голубой.", reviews:["Киберпанк: Комната преобразилась, атмосфера 6/7.", "Мама: Слишком ярко, но кайф."] },
+            { id:8, name:"БРЕЛОК ЖАБА 67", priceRub:670, img:"https://avatars.mds.yandex.net/get-mpic/15142316/2a00000196ced5bff6978ccecca5106bdcb2/orig", fact:"ква-сикс", desc:"Брелок в виде жабы с надписью 67. Светится в темноте. Силикон.", reviews:["Жабкор: Лягуха бомба, весь двор завидует.", "Ква: Каждый день с собой таскаю."] },
+            { id:9, name:"ЛАНЧ-БОКС БАЛАНС", priceRub:1200, img:"https://sc01.alicdn.com/kf/H0c64561093dc4cb5baf9d4a0860f3c79e/200304034/H0c64561093dc4cb5baf9d4a0860f3c79e.png", fact:"6 брокколи, 7 наггетсов", desc:"Ланч-бокс с разделителями. Идеально для 6 брокколи и 7 наггетсов. Материал — пластик без BPA.", reviews:["ЗОЖник: Удобно, еда не смешивается.", "Школьник: Мама в восторге."] },
+            { id:10, name:"ЧЕХОЛ AIRPODS", priceRub:890, img:"https://ir.ozone.ru/s3/multimedia-1-p/8850550741.jpg", fact:"руки на пружинке", desc:"Силиконовый чехол для AirPods с принтом 6/7. Защита от ударов.", reviews:["МузыкаФан: Прикольный дизайн, плотно сидит.", "Эпл: Резина качественная."] },
+            { id:11, name:"КОВРИК ДЛЯ МЫШИ 67", priceRub:1500, img:"https://ir.ozone.ru/s3/multimedia-d/6858960385.jpg", fact:"вибрирует под ладонь", desc:"Игровой коврик с подсветкой и вибрацией. Размер 400x900 мм.", reviews:["Геймер67: Вибрация непривычна, но прикольно.", "Киберспорт: Мышь скользит отлично."] },
+            { id:12, name:"ФИГУРКА \"6 И 7 ТАНЦУЮТ\"", priceRub:1100, img:"https://ir.ozone.ru/s3/multimedia-1-c/8398943940.jpg", fact:"тралалеро", desc:"Коллекционная фигурка танцующих цифр 6 и 7. Высота 12 см.", reviews:["Коллекционер: Милота, качество литья хорошее.", "Декор: Стоит на полке, радует глаз."] },
+            { id:13, name:"АРОМАДИФФУЗОР \"ЗАПАХ 67\"", priceRub:950, img:"https://paper66.ru/image/products_images_3/upload/iblock/efc/l0udapifn8yfb6zk8b0ddg5mvfuxfrp9/1538996_001_10.jpg", fact:"энергетик+школа", desc:"Ультразвуковой диффузор с ароматом \"Энергетик+Школа\". Светодиодная подсветка.", reviews:["Нюхач: Запах бодрит, как на уроке.", "Атмосфера: В комнате стало уютнее."] }
+        ];
+        // Разделяем на две сетки для сохранения исходного вида
+        const mainMerch = products.slice(0,9);
+        const gadgets = products.slice(9);
+
+        let cart = JSON.parse(localStorage.getItem('cart67')) || [];
+        let currentUser = JSON.parse(localStorage.getItem('user67')) || null;
+
+        // Функция отрисовки товаров (с кликом по карточке для открытия деталей)
+        function renderProductGrid(containerId, items) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            container.innerHTML = items.map(p => `
+                <div class="card" data-id="${p.id}">
+                    <img class="product-img" src="${p.img}" alt="${p.name}">
+                    <div class="product-title">${p.name}</div>
+                    <div class="price">${p.priceRub} ₽</div>
+                    <button class="btn-67 add-to-cart" data-id="${p.id}">ВЗЯЛ</button>
+                    <div class="random-fact">${p.fact}</div>
+                </div>
+            `).join('');
+            // Добавляем события на кнопки "ВЗЯЛ"
+            document.querySelectorAll(`#${containerId} .add-to-cart`).forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const id = parseInt(btn.dataset.id);
+                    addToCart(id);
+                });
+            });
+            // Добавляем события на карточки (открытие деталей)
+            document.querySelectorAll(`#${containerId} .card`).forEach(card => {
+                card.addEventListener('click', (e) => {
+                    if (e.target.classList && e.target.classList.contains('add-to-cart')) return;
+                    const id = parseInt(card.dataset.id);
+                    openProductDetail(id);
+                });
+            });
+            // Добавляем эффект тряски при скролле (как было)
+            const cards = document.querySelectorAll(`#${containerId} .card`);
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = 'shake 0.1s ease';
+                        setTimeout(() => { entry.target.style.animation = ''; }, 200);
+                    }
+                });
+            }, { threshold: 0.2 });
+            cards.forEach(c => observer.observe(c));
+        }
+
+        // Функция открытия модалки с деталями товара
+        let currentDetailProductId = null;
+        function openProductDetail(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            currentDetailProductId = productId;
+            const reviewsHtml = product.reviews.map(r => `<div class="review-item">🐸 ${r}</div>`).join('');
+            document.getElementById('productDetailContent').innerHTML = `
+                <h2>${product.name}</h2>
+                <img src="${product.img}" alt="${product.name}">
+                <div class="price">${product.priceRub} ₽</div>
+                <div class="product-desc">📦 Описание: ${product.desc}</div>
+                <div class="product-reviews"><h3>💬 Отзывы шакалов:</h3>${reviewsHtml}</div>
+            `;
+            document.getElementById('productModal').classList.add('active');
+        }
+
+        // Корзина
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existing = cart.find(item => item.id === productId);
+            if (existing) existing.quantity++;
+            else cart.push({ ...product, quantity: 1 });
+            saveCart();
+            alert(`✅ ${product.name} добавлен в корзину!`);
+        }
+
+        function saveCart() {
+            localStorage.setItem('cart67', JSON.stringify(cart));
+            updateCartCount();
+            updateCartUI();
+        }
+        function updateCartCount() {
+            const total = cart.reduce((sum, i) => sum + i.quantity, 0);
+            document.getElementById('cartCount').innerText = total;
+        }
+        function updateCartUI() {
+            const container = document.getElementById('cartItemsList');
+            if (!container) return;
+            if (cart.length === 0) { container.innerHTML = '<div style="color:white;">Корзина пуста. Добавь мерч 6/7!</div>'; updateCartTotal(); return; }
+            container.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <div><span class="cart-item-title">${item.name}</span> x ${item.quantity}</div>
+                    <div><span class="cart-item-price">${item.quantity * item.priceRub} ₽</span> <button class="cart-item-remove" data-id="${item.id}">🗑️</button></div>
+                </div>
+            `).join('');
+            document.querySelectorAll('.cart-item-remove').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = parseInt(btn.dataset.id);
+                    cart = cart.filter(i => i.id !== id);
+                    saveCart();
+                    updateCartUI();
+                });
+            });
+            updateCartTotal();
+        }
+        function updateCartTotal() {
+            let subtotal = cart.reduce((sum, i) => sum + (i.priceRub * i.quantity), 0);
+            let deliveryCost = 0;
+            const selectedDelivery = document.querySelector('input[name="delivery"]:checked');
+            if (selectedDelivery) {
+                if (selectedDelivery.value.includes("Курьером")) deliveryCost = 300;
+                else if (selectedDelivery.value.includes("Почта")) deliveryCost = 200;
+                else deliveryCost = 0;
+            }
+            const total = subtotal + deliveryCost;
+            document.getElementById('cartTotal').innerHTML = `Товары: ${subtotal} ₽ + Доставка: ${deliveryCost} ₽ = ИТОГО: ${total} ₽`;
+        }
+
+        // Профиль (скрыт по умолчанию, показывается при клике на пункт меню)
+        function renderProfile() {
+            const profileDiv = document.getElementById('profileBlock');
+            const profileInfo = document.getElementById('profileInfo');
+            if (currentUser) {
+                profileInfo.innerHTML = `
+                    <div class="profile-card"><span>👤 Имя / ник</span><div>${currentUser.name}</div></div>
+                    <div class="profile-card"><span>📧 E-mail</span><div>${currentUser.email}</div></div>
+                    <div class="profile-card"><span>📞 Телефон</span><div>${currentUser.phone || 'не указан'}</div></div>
+                    <div class="profile-card"><span>🎁 Любимый мерч</span><div>${currentUser.merch || 'SIX SEVEN'}</div></div>
+                    <div class="profile-card"><span>⚖️ Как часто качаешь вес?</span><div>${currentUser.weight || 'постоянно'}</div></div>
+                    <div class="profile-card"><span>🎧 Любимый трек</span><div>${currentUser.track || 'GAZAN — 67'}</div></div>
+                    <div class="profile-card"><span>📅 Дата регистрации</span><div>${new Date(currentUser.regDate).toLocaleString()}</div></div>
+                `;
+                document.getElementById('profileMenuBtn').style.display = 'flex';
+                document.getElementById('openRegBtnNeon').style.display = 'none';
+                // При клике на пункт "ПРОФИЛЬ" показываем блок со скроллом
+                document.getElementById('profileMenuBtn').onclick = (e) => {
+                    e.preventDefault();
+                    profileDiv.style.display = 'none';
+                    profileDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                };
+            } else {
+                profileDiv.style.display = 'none';
+                document.getElementById('profileMenuBtn').style.display = 'none';
+                document.getElementById('openRegBtnNeon').style.display = 'flex';
+            }
+        }
+
+        function registerUser(userData) {
+            currentUser = {
+                name: userData.name,
+                email: userData.email,
+                phone: userData.phone || '',
+                merch: userData.merch || '',
+                weight: userData.weight || '',
+                track: userData.track || '',
+                regDate: Date.now()
+            };
+            localStorage.setItem('user67', JSON.stringify(currentUser));
+            renderProfile();
+        }
+
+        // Обработка обычной регистрации
+        const regForm = document.getElementById('superRegForm');
+        regForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('regName').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const phone = document.getElementById('regPhone').value.trim();
+            const pass = document.getElementById('regPass').value;
+            const merch = document.getElementById('regMerch').value.trim();
+            const weight = document.getElementById('regWeight').value.trim();
+            const track = document.getElementById('regTrack').value.trim();
+            const agree = document.getElementById('regAgree').checked;
+            if (!name || !email || !pass || pass.length < 6) { alert("❌ Заполни имя, почту и пароль (мин. 6 символов)"); return; }
+            if (!agree) { alert("Нужно принять правила комьюнити SIX SEVEN!"); return; }
+            registerUser({ name, email, phone, merch, weight, track });
+            alert(`🔮 ДОБРО ПОЖАЛОВАТЬ В КЛУБ 6/7, ${name.toUpperCase()}! 🔮\n✨ Твой промокод: SIX67LOVE ✨`);
+            closeModal();
+            regForm.reset();
+            if (audioEffect) audioEffect.play().catch(()=>{});
+        });
+
+        // Регистрация через Google (открывает страницу создания/входа)
+        document.getElementById('googleRegBtn').addEventListener('click', () => {
+            window.open('https://accounts.google.com/signup', '_blank', 'width=600,height=700');
+            setTimeout(() => {
+                let googleEmail = prompt("Введите email, который вы зарегистрировали/использовали в Google:", "");
+                if (googleEmail && googleEmail.includes('@')) {
+                    let googleName = prompt("Ваше имя/ник (как вас называть в SIX SEVEN):", "Google_67");
+                    if (googleName) {
+                        registerUser({ name: googleName, email: googleEmail, phone: "", merch: "Google-регистрация", weight: "67 вибраций", track: "GAZAN — 67" });
+                        alert(`Регистрация через Google завершена! Добро пожаловать, ${googleName}`);
+                        closeModal();
+                    }
+                } else if (googleEmail) alert("Некорректный email");
+            }, 800);
+        });
+
+        // Модалка регистрации
+        const modalOverlay = document.getElementById('regModal');
+        const openRegBtnNeon = document.getElementById('openRegBtnNeon');
+        const closeModalBtn = document.getElementById('closeRegModalBtn');
+        function openModal() { modalOverlay.classList.add('active'); document.body.style.overflow = 'hidden'; }
+        function closeModal() { modalOverlay.classList.remove('active'); document.body.style.overflow = ''; }
+        openRegBtnNeon.addEventListener('click', (e) => { e.preventDefault(); openModal(); });
+        closeModalBtn.addEventListener('click', closeModal);
+        modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) closeModal(); });
+
+        // Корзина модалка
+        const cartModal = document.getElementById('cartModal');
+        document.getElementById('cartBtn').addEventListener('click', (e) => { e.preventDefault(); updateCartUI(); cartModal.classList.add('active'); });
+        document.getElementById('closeCartBtn').addEventListener('click', () => cartModal.classList.remove('active'));
+        document.querySelectorAll('input[name="delivery"]').forEach(r => r.addEventListener('change', updateCartTotal));
+        document.getElementById('checkoutBtn').addEventListener('click', () => {
+            if (cart.length === 0) { alert("Корзина пуста!"); return; }
+            const delivery = document.querySelector('input[name="delivery"]:checked').value;
+            const payment = document.querySelector('input[name="payment"]:checked').value;
+            alert(`🛍️ ЗАКАЗ ОФОРМЛЕН!\nДоставка: ${delivery}\nОплата: ${payment}\nСумма: ${document.getElementById('cartTotal').innerText}\nСпасибо, что шакалишь с SIX SEVEN!`);
+            cart = [];
+            saveCart();
+            updateCartUI();
+            cartModal.classList.remove('active');
+        });
+
+        // Модалка деталей товара
+        const productModal = document.getElementById('productModal');
+        const closeProductBtn = document.getElementById('closeProductModal');
+        const addFromDetailBtn = document.getElementById('addFromDetailBtn');
+        closeProductBtn.addEventListener('click', () => productModal.classList.remove('active'));
+        addFromDetailBtn.addEventListener('click', () => {
+            if (currentDetailProductId) {
+                addToCart(currentDetailProductId);
+                productModal.classList.remove('active');
+            }
+        });
+        productModal.addEventListener('click', (e) => { if (e.target === productModal) productModal.classList.remove('active'); });
+
+        // Генератор веса, музыка, кнопки и т.д. (как в оригинале)
+        const gazan = document.getElementById('gazanAudio');
+        document.getElementById('playMp3Btn').addEventListener('click', () => gazan.play().catch(e => alert('Нажми ещё раз — браузер требует жеста, но музыка запустится!')));
+        document.getElementById('pauseMp3Btn').addEventListener('click', () => gazan.pause());
+        const audioEffect = document.getElementById('shakeAudio');
+        const weighHand = document.getElementById('weighHand');
+        const resultArea = document.getElementById('weighResult');
+        const answers = ["ЭТО ТОЧНО 67 🔥 ВЕС ПОЛНЫЙ", "6.7 ИЗ 10 — БАЗА", "НЕ ДОТЯНУЛО, ЭТО 6.5, СОРЯН", "67 МАКСИМУМ, КАЧАЙ ЕЩЁ", "СКОРЕЕ 7.6? НЕТ, ВСЁ ЖЕ 67", "ТВОЙ ВАЙБ — ЧИСТЫЙ СИКС СЕВЕН✅", "ЭТО НА 67% КАЙФ, ОСТАЛЬНОЕ КРИНЖ", "ВЕСА ПОКАЗАЛИ: 67 🫱🫲", "ты сделал 67 поступков", "ОЦЕНКА: СИКС-СЕВЕН! ДУЙ ВЗВЕШИВАТЬ"];
+        weighHand.addEventListener('click', function() {
+            if (audioEffect) { audioEffect.currentTime = 0; audioEffect.play().catch(e => console.log("звук не сыграл")); }
+            resultArea.style.transform = "scale(1.02)";
+            resultArea.innerText = "⚡ " + answers[Math.floor(Math.random() * answers.length)] + " ⚡";
+            setTimeout(() => { resultArea.style.transform = ""; }, 150);
+        });
+        document.getElementById('mainCtaBtn').addEventListener('click', () => { alert("ТЫ ТЕПЕРЬ 6.7 ФУТОВ ВНУТРИ СЕБЯ. ГОТОВ ШАКАЛИТЬ?"); if(audioEffect) audioEffect.play().catch(()=>{}); });
+        document.getElementById('panicBtn').addEventListener('click', () => { alert("ТЫ ПОПЫТАЛСЯ КУПИТЬ ЛИМИТКУ, НО СЕРВЕР УПАЛ ПОТОМУ ЧТО 67 💀"); if(audioEffect) audioEffect.play().catch(()=>{}); });
+        const adShopBtns = document.querySelectorAll('.ad-shop-btn, .shuffle-btn, #adCatalogBtn');
+        adShopBtns.forEach(btn => btn.addEventListener('click', () => { alert("🔥 СЕЙЧАС ТЫ В МЕРЧЕ 67! СМОТРИ КАРТОЧКИ ВЫШЕ 🔥"); if(audioEffect) audioEffect.play().catch(()=>{}); }));
+
+        // Форма сотрудничества
+        const coopForm = document.getElementById('coopForm');
+        coopForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('coopName').value.trim();
+            const contact = document.getElementById('coopContact').value.trim();
+            const message = document.getElementById('coopMessage').value.trim();
+            if (!name || !contact || !message) { alert("❌ Заполни все поля: имя, контакт и сообщение!"); return; }
+            alert(`✅ СПАСИБО, ${name}! Твоя заявка на сотрудничество принята.\nМы свяжемся с тобой в течение 6.7 часов через ${contact}.\nВместе мы сделаем 6/7 ещё мощнее!`);
+            coopForm.reset();
+            if(audioEffect) audioEffect.play().catch(()=>{});
+        });
+
+        // Инициализация
+        renderProductGrid('merchGrid', mainMerch);
+        renderProductGrid('gadgetsGrid', gadgets);
+        updateCartCount();
+        renderProfile();
+    
+// ===== НОВАЯ СИСТЕМА ПРОФИЛЯ =====
+const profileModal=document.getElementById('profileModal');
+const profileInfoModal=document.getElementById('profileInfoModal');
+const closeProfileBtn=document.getElementById('closeProfileBtn');
+
+function openProfileModal(){
+if(!currentUser){alert("Сначала зарегистрируйся");return;}
+
+profileInfoModal.innerHTML=`
+<div class="profile-card"><span>Имя</span><div>${currentUser.name}</div></div>
+<div class="profile-card"><span>Email</span><div>${currentUser.email}</div></div>
+<div class="profile-card"><span>Телефон</span><div>${currentUser.phone || '-'}</div></div>
+<div class="profile-card"><span>Мерч</span><div>${currentUser.merch || '-'}</div></div>
+<div class="profile-card"><span>Вайб</span><div>${currentUser.weight || '-'}</div></div>
+<div class="profile-card"><span>Трек</span><div>${currentUser.track || '-'}</div></div>
+<div class="profile-card"><span>Дата</span><div>${new Date(currentUser.regDate).toLocaleString()}</div></div>
+`;
+
+profileModal.classList.add('active');
+document.body.style.overflow="hidden";
+}
+
+function closeProfileModal(){
+profileModal.classList.remove('active');
+document.body.style.overflow="";
+}
+
+const profileBtn=document.getElementById('profileMenuBtn');
+
+if(profileBtn){
+profileBtn.addEventListener('click',(e)=>{
+e.preventDefault();
+openProfileModal();
+});
+}
+
+if(closeProfileBtn){
+closeProfileBtn.addEventListener('click',closeProfileModal);
+}
+
+if(profileModal){
+profileModal.addEventListener('click',(e)=>{
+if(e.target===profileModal) closeProfileModal();
+});
+}
+
+</script>
+</body>
+</html>
